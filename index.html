@@ -605,7 +605,7 @@ footer li b{color:var(--ink);}
    ================================================================== */
 const D = {
 
-  asOf: "November 2026",
+  asOf: "December 2026",
 
   /* ---- Thesis and season scorecard ----------------------------------
      watch rows are written down BEFORE the results come out. Fill in
@@ -730,6 +730,10 @@ const D = {
     note:"Dated and sourced. Newest first."
   },
   signals:[
+    { date:"Nov 2026", who:"Amazon Web Services", dir:"Opening",
+      what:"Adds checkout to AgentCore, its toolkit for building agents, so a store's own shopping agent can take payment through Stripe, PayPal or Amazon Pay without sending the buyer to a separate checkout page. Each charge needs the buyer's approval of the exact items and total, card details never reach the agent, and the store stays the merchant of record.",
+      why:"The biggest cloud provider now sells stores the plumbing to let their own agents close a sale, with the approval step built in.",
+      src:"AWS", url:"https://aws.amazon.com/about-aws/whats-new/2026/11/agentcore-payments-agentic-e-commerce/" },
     { date:"Nov 2026", who:"Walmart", dir:"Opening",
       what:"Turns on Agent Profiles for Black Friday, starting with Meta's Muse shopping Walmart deals through Agent Gateway. The first time an agent adds an item to a customer's cart, the customer sets up a profile: a spending limit, approval before each purchase, and a history of what the agent bought.",
       why:"The customer, not the agent, now sets the rules for what an agent can spend at the largest US retailer.",
@@ -825,6 +829,12 @@ const D = {
     close:"Read together, with those labels in mind: people are already asking agents, very few business sites are built for an agent to read, and the ones that are get recommended almost twice as often."
   },
   evidence:[
+    { date:"Dec 2026", fig:"+91%", kind:"Observed",
+      what:"Traffic to US retail sites from shoppers clicking through from AI tools on Cyber Monday, versus Cyber Monday last year. Those visits converted to a purchase 72% better than other traffic, up from 17% a year earlier. Cyber Monday only; the full-season figure comes in January. Adobe also sells tools to help brands show up in AI answers.",
+      src:"Adobe", url:"https://news.adobe.com/news/2026/12/us-cyber-monday-hits-record" },
+    { date:"Dec 2026", fig:"1 in 500", kind:"Observed",
+      what:"AI agent sessions that included a detected purchase, across 979 online stores from November 18 to 30. Meta's Muse brought about 3 million agent sessions and OpenAI about 1.9 million. A detected purchase may include a person finishing the order, so agents mostly browsed and researched. Microsoft runs Clarity and also makes Copilot, one of the agents counted.",
+      src:"Microsoft Clarity", url:"https://clarity.microsoft.com/blog/ai-agents-black-friday-cyber-monday/" },
     { date:"Nov 2026", fig:"9%", kind:"Survey",
       what:"Thanksgiving weekend shoppers who plan to let AI complete a purchase for them, against 65% who plan to use AI tools to shop at all: comparing prices, researching products, checking stock and finding deals. Representative online survey of 1,007 US adults, November 9 to 11.",
       src:"ICSC", url:"https://www.businesswire.com/news/home/20261118571077/en/" },
