@@ -348,6 +348,7 @@ footer li b{color:var(--ink);}
   table.rec td[data-l]::before{content:attr(data-l);display:block;font-size:12.5px;font-weight:400;color:var(--ink-2);font-family:var(--f-ui);letter-spacing:0;font-stretch:100%;}
   #moving td.prose{grid-column:1/3;margin-top:6px;}
   #evidence td.prose{grid-column:1/3;margin-top:4px;}
+  #chicago td.prose{grid-column:1/3;margin-top:6px;}
   #metrics-table tr{grid-template-columns:1fr 1fr;}
   #metrics-table td.lab,#metrics-table td.src{grid-column:1/3;}
   #metrics-table td.src{color:var(--ink-2);font-size:14px;}
@@ -439,6 +440,7 @@ footer li b{color:var(--ink);}
         <li><a href="#path">What changes structurally</a></li>
         <li><a href="#moving">What's moving</a></li>
         <li><a href="#evidence">Newest data</a></li>
+        <li><a href="#chicago">Close to home: Chicago</a></li>
         <li><a href="#today">Where we are today</a></li>
         <li><a href="#curve">The curve</a></li>
         <li><a href="#metrics">Core metrics</a></li>
@@ -499,6 +501,9 @@ footer li b{color:var(--ink);}
 
   <!-- ===================== NEWEST DATA ===================== -->
   <section id="evidence"></section>
+
+  <!-- ===================== CHICAGO ===================== -->
+  <section id="chicago"></section>
 
   <!-- ===================== TODAY ===================== -->
   <section id="today">
@@ -835,6 +840,28 @@ const D = {
   /* ---- Newest data: measured, dated, labelled by kind ---------------
      Add a row by adding one entry, newest first. kind says what sort
      of number it is, so a survey never reads as a transaction count. */
+  /* ---- Chicago ---------------------------------------------------- */
+  /* Chicago-area companies only, and the story has to touch AI shopping or the
+     payments behind it. Funding is allowed here, unlike D.signals. */
+  chicagoHead:{
+    lede:"This page is put together in Chicago, so it keeps an eye on what's happening here. The companies below are based in the area and work on AI shopping or the payments behind it.",
+    note:"Updated when something happens. Newest first."
+  },
+  chicago:[
+    { date:"Dec 2026", who:"Coinflow", kind:"Company-reported",
+      what:"Raises $42 million, for more than $70 million in total. It's a payments company: businesses use it to take payments and send money across countries. It names startups building AI shopping as one of the groups it serves, alongside others such as collectibles.",
+      why:"If an assistant is going to pay for something, somebody has to move the money.",
+      src:"Coinflow, via Business Wire", url:"https://www.businesswire.com/news/home/20261216506929/en/Coinflow-Raises-%2442M-Strategic-Round-as-It-Expands-Global-Payments-Infrastructure" },
+    { date:"Dec 2026", who:"NielsenIQ", kind:"Company-reported",
+      what:"Launches a service with Similarweb that shows brands which products AI tools recommend, and how those recommendations relate to visits and online sales. It uses sales data from more than 90 US online retailers.",
+      why:"The company that tracks what people buy in stores now sells a way to track what AI tells them to buy.",
+      src:"NielsenIQ, via Business Wire", url:"https://www.businesswire.com/news/home/20261202683257/en/NIQ-and-Similarweb-Launch-Agentic-Commerce-Measurement-Linking-AI-Product-Recommendations-to-Online-Sales" },
+    { date:"Sep 2026", who:"NielsenIQ", kind:"Survey",
+      what:"Finds that 51% of US consumers used at least one AI tool to help them shop in the past month. The survey asks about 500 people a month, and it counts any help with shopping, not only buying.",
+      why:"By this count, about half the country has tried it. NielsenIQ sells services built on this data.",
+      src:"NielsenIQ", url:"https://nielseniq.com/global/en/news-center/2026/majority-of-u-s-consumers-now-use-ai-to-shop-niq-finds/" }
+  ],
+
   evidenceHead:{
     lede:"The forecasts further down are about where this ends up. These are the newest numbers anyone has actually put out, each labelled by what kind of number it is. A company counting its own users, a survey of what people say, and a transaction someone observed are three different things.",
     note:"Dated and sourced. Newest first.",
@@ -1214,6 +1241,29 @@ $("#evidence").innerHTML = `
       </tr>`).join("")}</tbody>
   </table>
   <p class="close">${D.evidenceHead.close}</p>`;
+
+/* ---- Chicago ----------------------------------------------------- */
+$("#chicago").innerHTML = `
+  <header class="sh">
+    <h2>Close to home: Chicago</h2>
+    <p class="note">${D.chicagoHead.note}</p>
+  </header>
+  <p class="lede">${D.chicagoHead.lede}</p>
+  <table class="rec">
+    <thead><tr>
+      <th style="width:10%">When</th>
+      <th style="width:15%">Who</th>
+      <th style="width:16%">Kind</th>
+      <th style="width:59%">What happened</th>
+    </tr></thead>
+    <tbody>${D.chicago.map(x=>`
+      <tr>
+        <td class="q num">${x.date}</td>
+        <td class="lab">${x.who}</td>
+        <td class="lab full">${x.kind}</td>
+        <td class="prose">${x.what}<span class="why">${x.why} <a href="${x.url}" target="_blank" rel="noopener">${x.src}</a></span></td>
+      </tr>`).join("")}</tbody>
+  </table>`;
 
 /* ---- Pools ------------------------------------------------------- */
 $("#pools").innerHTML = D.pools.map(p=>`<li>${p}</li>`).join("");
