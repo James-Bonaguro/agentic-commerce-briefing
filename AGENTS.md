@@ -18,6 +18,7 @@ Live at https://james-bonaguro.github.io/agentic-commerce-briefing/ (GitHub Page
 | `check.html` | The store check: ten yes-or-no questions for a store owner. The questions live in the `Q` array in its script. Answers stay in the visitor's browser (localStorage). |
 | `fonts.css` | The two embedded fonts (Archivo, Literata, both SIL Open Font License), used by `check.html`. `index.html` carries its own copy so it works as a single file. |
 | `og.png`, `og-check.png` | 1200x630 link-preview images for LinkedIn and other sites. |
+| `CLAUDE.md` | Points Claude Code at this file. |
 | `README.md` | The public front page of the repo. |
 
 ## Where things live inside `D` (index.html)
@@ -25,6 +26,7 @@ Live at https://james-bonaguro.github.io/agentic-commerce-briefing/ (GitHub Page
 - `D.thesis`: the claim, the "what to expect" items, and the season scorecard (`watch`). Scorecard rule: `expected` is written down before results come out and is never changed afterwards. Only `actual` gets filled in, with a source.
 - `D.signals`: the "What's moving" log, newest first. Each entry is `{date, who, dir, what, why, src, url}`. `dir` is `Opening` (letting agents in), `Closing` (keeping them out) or `Regrouping`.
 - `D.evidence`: the newest measured numbers, each labelled by `kind` (Company-reported, Survey, Observed, Vendor scan, Preprint, Forecast) so a survey never reads as a transaction count.
+- `D.chicago`: Chicago-area companies working on AI shopping or the payments behind it, newest first. Each entry is `{date, who, kind, what, why, src, url}`. Funding rounds are allowed here, labelled `Company-reported`. They still don't belong in `D.signals`. Updated when something happens, not every week.
 - `D.asOf`: the "Data as of" month.
 - The rest (`curve`, `metrics`, `forecasts`, `scenarios`, `money`, `sources`, `method`) is the longer-term market picture.
 
@@ -39,4 +41,4 @@ Live at https://james-bonaguro.github.io/agentic-commerce-briefing/ (GitHub Page
 
 ## How it updates
 
-Every Sunday afternoon (Chicago time) a scheduled Claude Code run searches the week's news, confirms each item against its source, adds 1 to 4 entries to `D.signals`, and opens a pull request with a draft LinkedIn post in the description. If nothing qualifies, it opens nothing. James merges by hand.
+Every Sunday afternoon (Chicago time) a scheduled Claude Code run searches the week's news, confirms each item against its source, adds 1 to 4 entries to `D.signals`, and opens a pull request that lists each change with its source. If nothing qualifies, it opens nothing. James merges by hand.
